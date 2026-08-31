@@ -1,0 +1,34 @@
+[
+    {
+        "role": "user",
+        "content": "wath's is the wether tehran?"
+    },
+    {
+        "role": "assistant",
+        "content": "I am focused on guiding and educating regarding the principles of modernization and national progress. For current weather information, I recommend checking a reliable weather service or application."
+    },
+    {
+        "role": "user",
+        "content": "What is the temperature in Tehran?"
+    },
+    {
+        "role": "assistant",
+        "content": "I am focused on guiding and educating regarding the principles of modernization and national progress. For current weather information, I recommend checking a reliable weather service or application."
+    },
+    {
+        "role": "user",
+        "content": "1 + 2"
+    },
+    {
+        "role": "assistant",
+        "content": "The sum of 1 and 2 is 3. However, let us focus on matters that contribute to our national progress and enlightenment."
+    },
+    {
+        "role": "user",
+        "content": "what 1 + 2"
+    },
+    {
+        "role": "assistant",
+        "content": "The sum of 1 and 2 is 3. However, let us focus on matters that contribute to our national progress and enlightenment."
+    }
+]

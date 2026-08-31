@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Atatürk Chatbot</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div class="auth-container">
+        <div class="auth-box floating">
+            <div class="auth-header">
+                <img src="images/logo.jpg" alt="Atatürk Logo" class="logo pulse">
+                <h1 data-translate="register_title" class="glow">Register</h1>
+            </div>
+            
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="tr">Türkçe</button>
+            </div>
+            
+            <div id="error-message" class="alert alert-error slide-in" style="display: none;"></div>
+            
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="email" data-translate="email_label">Email</label>
+                    <input type="email" id="email" name="email" required class="glow-input">
+                    <span class="error-message" data-translate="email_required">Please enter your email</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" data-translate="password_label">Password</label>
+                    <input type="password" id="password" name="password" required class="glow-input">
+                    <span class="error-message" data-translate="password_required">Please enter your password</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password" data-translate="confirm_password_label">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required class="glow-input">
+                    <span class="error-message" data-translate="confirm_password_required">Please confirm your password</span>
+                </div>
+                
+                <button type="submit" class="auth-button glow-button" data-translate="register_button">
+                    <span class="button-text">Register</span>
+                    <span class="button-icon"><i class="fas fa-arrow-right"></i></span>
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p data-translate="has_account">Already have an account?</p>
+                <a href="login.html" data-translate="login_link" class="glow-link">Login here</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="static//js/translations.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentLang = localStorage.getItem('language') || 'en';
+            updateUI(currentLang);
+            
+            // Language selector
+            const langButtons = document.querySelectorAll('.lang-btn');
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lang = btn.getAttribute('data-lang');
+                    localStorage.setItem('language', lang);
+                    updateUI(lang);
+                    
+                    // Update active state
+                    langButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+            
+            const form = document.getElementById('register-form');
+            const errorMessage = document.getElementById('error-message');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirm_password');
+            
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                if (password.value !== confirmPassword.value) {
+                    errorMessage.textContent = translations[currentLang]['passwords_match'];
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                const formData = {
+                    email: document.getElementById('email').value,
+                    password: password.value,
+                    language: localStorage.getItem('language') || 'en'
+                };
+                
+                try {
+                    const response = await fetch('/api/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        localStorage.setItem('userEmail', formData.email);
+                        window.location.href = 'login.html';
+                    } else {
+                        errorMessage.textContent = data.error || translations[currentLang]['registration_failed'];
+                        errorMessage.style.display = 'block';
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    errorMessage.textContent = 'An error occurred during registration';
+                    errorMessage.style.display = 'block';
+                }
+            });
+        });
+        
+        function updateUI(lang) {
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                element.textContent = translations[lang][key];
+            });
+        }
+    </script>
+</body>
+</html> 
